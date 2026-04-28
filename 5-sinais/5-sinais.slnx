@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Sinal01.Idempotencia/Sinal01.Idempotencia.csproj" />
+  </Folder>
+</Solution>

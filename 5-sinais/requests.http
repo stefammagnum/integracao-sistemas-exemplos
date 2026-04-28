@@ -1,0 +1,19 @@
+### ❌ Sem idempotência — envie várias vezes com o mesmo orderId e observe duplicatas no banco
+POST http://localhost:5050/orders/naive
+Content-Type: application/json
+
+{
+  "orderId": "pedido-123",
+  "customerName": "Maria",
+  "amount": 500.00
+}
+
+### ✅ Com idempotência — envie várias vezes com o mesmo orderId e observe que só processa 1x
+POST http://localhost:5050/orders/idempotent
+Content-Type: application/json
+
+{
+  "orderId": "pedido-123",
+  "customerName": "Maria",
+  "amount": 500.00
+}
