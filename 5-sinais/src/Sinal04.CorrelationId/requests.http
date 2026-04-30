@@ -1,0 +1,71 @@
+### 1) Envie um pedido VALIDO para a fila SEM correlation ID
+POST http://localhost:5053/orders/without-correlation
+Content-Type: application/json
+
+{
+  "customerName": "Maria",
+  "amount": 500.00
+}
+
+### 2) Envie o mesmo pedido para a fila COM correlation ID — observe o correlationId na resposta
+POST http://localhost:5053/orders/with-correlation
+Content-Type: application/json
+
+{
+  "customerName": "Maria",
+  "amount": 500.00
+}
+
+### 3) Envie um pedido que FALHA no servico de notificacao (customerName = "Carlos" → smtp timeout)
+POST http://localhost:5053/orders/without-correlation
+Content-Type: application/json
+
+{
+  "customerName": "Carlos",
+  "amount": 200.00
+}
+
+### 4) Mesmo pedido com falha, agora COM correlation ID — use o cid da resposta para grep nos logs
+POST http://localhost:5053/orders/with-correlation
+Content-Type: application/json
+
+{
+  "customerName": "Carlos",
+  "amount": 200.00
+}
+
+### 5) Envie varios pedidos rapidamente para ambas as filas — logs se misturam no console
+POST http://localhost:5053/orders/without-correlation
+Content-Type: application/json
+
+{
+  "customerName": "Ana",
+  "amount": 1500.00
+}
+
+###
+POST http://localhost:5053/orders/with-correlation
+Content-Type: application/json
+
+{
+  "customerName": "Ana",
+  "amount": 1500.00
+}
+
+###
+POST http://localhost:5053/orders/without-correlation
+Content-Type: application/json
+
+{
+  "customerName": "Pedro",
+  "amount": 300.00
+}
+
+###
+POST http://localhost:5053/orders/with-correlation
+Content-Type: application/json
+
+{
+  "customerName": "Pedro",
+  "amount": 300.00
+}

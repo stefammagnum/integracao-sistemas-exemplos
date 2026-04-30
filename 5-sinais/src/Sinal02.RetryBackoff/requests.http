@@ -1,0 +1,25 @@
+### 1) Torne o downstream instável por 30 segundos
+POST http://localhost:5051/downstream/unstable?seconds=30
+
+### 2) Envie um pedido para o consumer NAIVE (retry fixo 1s) — observe o bombardeio nos logs
+POST http://localhost:5051/orders/naive-retry
+Content-Type: application/json
+
+{
+  "orderId": "pedido-456",
+  "customerName": "Carlos",
+  "amount": 250.00
+}
+
+### 3) Envie um pedido para o consumer com BACKOFF + JITTER — observe os intervalos crescentes nos logs
+POST http://localhost:5051/orders/backoff-jitter
+Content-Type: application/json
+
+{
+  "orderId": "pedido-456",
+  "customerName": "Carlos",
+  "amount": 250.00
+}
+
+### 4) Force o downstream a voltar ao normal (opcional — ele volta sozinho após os 30s)
+POST http://localhost:5051/downstream/stable
